@@ -10,13 +10,42 @@
 
 // export default Hero;
 
+// import HeroCard from "../components/hero/HeroCard";
+// import ProfileCard from "../components/hero/ProfileCard";
+// import Container from "../components/ui/Container";
+
+// const Hero = () => {
+//   return (
+//     <section className="py-20">
+
+//       <Container>
+
+//         <div className="grid gap-6 lg:grid-cols-3">
+
+//           <div className="lg:col-span-2">
+//             <HeroCard />
+//           </div>
+
+//           <ProfileCard />
+
+//         </div>
+
+//       </Container>
+
+//     </section>
+//   );
+// };
+
+// export default Hero;
+
+
+import Container from "../components/ui/Container";
 import HeroCard from "../components/hero/HeroCard";
 import ProfileCard from "../components/hero/ProfileCard";
-import Container from "../components/ui/Container";
 
 const Hero = () => {
   return (
-    <section className="py-20">
+    <section className="relative overflow-hidden py-24">
 
       <Container>
 
