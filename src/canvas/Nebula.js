@@ -46,11 +46,18 @@ export default class Nebula {
         };
     }
 
-    update(ctx) {
+    update(ctx, delta) {
         this.clouds.forEach((cloud) => {
-            cloud.pulse += 0.004;
-            cloud.x += cloud.vx;
-            cloud.y += cloud.vy;
+            // cloud.pulse += 0.004;
+            // cloud.x += cloud.vx;
+            // cloud.y += cloud.vy;
+            cloud.pulse +=
+                0.004 * delta;
+            cloud.x +=
+                cloud.vx * delta;
+
+            cloud.y +=
+                cloud.vy * delta;
 
             if (cloud.x < -cloud.radius) cloud.x = this.width + cloud.radius;
             if (cloud.x > this.width + cloud.radius) cloud.x = -cloud.radius;

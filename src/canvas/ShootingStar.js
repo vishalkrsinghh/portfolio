@@ -22,9 +22,11 @@ export default class ShootingStar {
         this.delay = Math.random() * 300 + 120;
     }
 
-    update(ctx) {
+    update(ctx, delta) {
         if (!this.active) {
-            this.delay--;
+
+            // this.delay--;
+            this.delay -= delta;
 
             if (this.delay <= 0) {
                 this.active = true;
@@ -33,9 +35,15 @@ export default class ShootingStar {
             return;
         }
 
-        this.x += this.speed;
+        // this.x += this.speed;
+        this.x +=
+            this.speed * delta;
 
-        this.y += this.speed * 0.35;
+        // this.y += this.speed * 0.35;
+        this.y +=
+            this.speed *
+            0.35 *
+            delta;
 
         ctx.beginPath();
 

@@ -25,7 +25,7 @@ const site = {
 
   linkedin: "https://linkedin.com/in/yourusername",
 
-  // profileImage: "/profile.png",
+  profileImage: "/profile.png",
 };
 
 export default site;

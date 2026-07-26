@@ -34,49 +34,55 @@
 import Star from "./Star";
 
 export default class StarSystem {
-  constructor(width, height) {
-    this.width = width;
-    this.height = height;
+    constructor(width, height) {
+        this.width = width;
+        this.height = height;
 
-    this.mouse = {
-      x: 0,
-      y: 0,
-    };
+        this.mouse = {
+            x: 0,
+            y: 0,
+        };
 
-    this.stars = [];
+        this.stars = [];
 
-    for (let i = 0; i < 300; i++) {
-      this.stars.push(new Star(width, height, 1));
+        for (let i = 0; i < 300; i++) {
+            this.stars.push(new Star(width, height, 1));
+        }
+
+        for (let i = 0; i < 50; i++) {
+            this.stars.push(new Star(width, height, 2));
+        }
+
+        for (let i = 0; i < 25; i++) {
+            this.stars.push(new Star(width, height, 3));
+        }
     }
 
-    for (let i = 0; i < 200; i++) {
-      this.stars.push(new Star(width, height, 2));
+    resize(width, height) {
+        this.width = width;
+        this.height = height;
+
+        this.stars.forEach((star) => {
+            star.reset(width, height);
+        });
     }
 
-    for (let i = 0; i < 100; i++) {
-      this.stars.push(new Star(width, height, 3));
+    setMouse(x, y) {
+        this.mouse.x = x;
+        this.mouse.y = y;
     }
-  }
 
-  resize(width, height) {
-    this.width = width;
-    this.height = height;
+    update(ctx, delta){
+        this.stars.forEach((star) => {
+            //   star.update(this.mouse.x, this.mouse.y);
+            // star.update(this.mouse);
 
-    this.stars.forEach((star) => {
-      star.reset(width, height);
-    });
-  }
+            star.update(
+                this.mouse,
+                delta
+            );
+            star.draw(ctx);
+        });
 
-  setMouse(x, y) {
-    this.mouse.x = x;
-    this.mouse.y = y;
-  }
-
-  update(ctx) {
-    this.stars.forEach((star) => {
-      star.update(this.mouse.x, this.mouse.y);
-
-      star.draw(ctx);
-    });
-  }
+    }
 }

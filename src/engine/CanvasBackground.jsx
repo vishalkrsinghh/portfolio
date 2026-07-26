@@ -84,6 +84,9 @@ import StarSystem from "../canvas/StarSystem";
 import ParticleSystem from "../canvas/ParticleSystem";
 import ShootingStar from "../canvas/ShootingStar";
 import Nebula from "../canvas/Nebula";
+import CursorGlow from "../canvas/CursorGlow";
+import DustSystem from "../canvas/DustSystem";
+import ConstellationSystem from "../canvas/ConstellationSystem";
 
 const CanvasBackground = () => {
 
@@ -93,6 +96,7 @@ const CanvasBackground = () => {
 
   useEffect(() => {
     const canvas = canvasRef.current;
+    const cursorGlow = new CursorGlow();
 
     const renderer = new Renderer(canvas);
 
@@ -100,19 +104,25 @@ const CanvasBackground = () => {
       window.innerWidth,
       window.innerHeight
     );
-
+    const dust = new DustSystem(
+      window.innerWidth,
+      window.innerHeight
+    );
+    
     renderer.add(nebula);
-
+    renderer.add(dust);
+    renderer.add(cursorGlow);
     const stars = new StarSystem(
       window.innerWidth,
       window.innerHeight,
       220
     );
+    const constellation = new ConstellationSystem(stars);
 
     const particles = new ParticleSystem();
 
     renderer.add(stars);
-
+    renderer.add(constellation);
 
     const shootingStar = new ShootingStar(
       window.innerWidth,
@@ -136,12 +146,22 @@ const CanvasBackground = () => {
 
     // const stars = new StarSystem(...)
 
+    // const mouseMove = (e) => {
+    //   const x = e.clientX - window.innerWidth / 2;
+
+    //   const y = e.clientY - window.innerHeight / 2;
+
+    //   stars.setMouse(x, y);
+    // };
+
     const mouseMove = (e) => {
-      const x = e.clientX - window.innerWidth / 2;
+      const x = e.clientX;
+      const y = e.clientY;
 
-      const y = e.clientY - window.innerHeight / 2;
-
+      dust.setMouse(x, y);
       stars.setMouse(x, y);
+      cursorGlow.setMouse(x, y);
+      constellation.setMouse(x, y);
     };
 
     window.addEventListener("mousemove", mouseMove);
