@@ -54,10 +54,53 @@
 
 // export default App;
 
+// import Home from "./pages/Home";
+
+// function App() {
+//   return <Home />;
+// }
+
+// export default App;
+
+// import { Background } from "./engine";
+
+// import Home from "./pages/Home";
+
+// function App() {
+//   return (
+//     <>
+//       <Background />
+
+//       <Home />
+//     </>
+//   );
+// }
+
+// export default App;
+
+import BootScreen from "./boot/BootScreen";
+import { useBoot } from "./boot/BootContext";
+
+import { Background } from "./engine";
+
 import Home from "./pages/Home";
 
 function App() {
-  return <Home />;
+
+  const { bootFinished } = useBoot();
+
+  return (
+    <>
+
+      <Background />
+
+      <BootScreen />
+
+      {bootFinished && <Home />}
+
+    </>
+
+  );
 }
 
 export default App;
