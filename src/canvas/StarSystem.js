@@ -49,11 +49,11 @@ export default class StarSystem {
             this.stars.push(new Star(width, height, 1));
         }
 
-        for (let i = 0; i < 50; i++) {
+        for (let i = 0; i < 100; i++) {
             this.stars.push(new Star(width, height, 2));
         }
 
-        for (let i = 0; i < 25; i++) {
+        for (let i = 0; i < 50; i++) {
             this.stars.push(new Star(width, height, 3));
         }
     }
