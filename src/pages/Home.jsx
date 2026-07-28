@@ -17,8 +17,8 @@ const Home = () => {
         <Hero />
         <About />
         <Skills />
-        <Projects />
         <Experience />
+        <Projects />
         <Contact />
       </main>
 
