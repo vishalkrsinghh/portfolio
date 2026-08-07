@@ -79,6 +79,7 @@
 // export default App;
 
 import BootScreen from "./boot/BootScreen";
+// import Background from "./components/layout/Background";
 import { useBoot } from "./boot/BootContext";
 
 import { Background } from "./engine";

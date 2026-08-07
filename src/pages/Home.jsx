@@ -7,6 +7,7 @@ import Skills from "../sections/Skills";
 import Projects from "../sections/Projects";
 import Experience from "../sections/Experience";
 import Contact from "../sections/Contact";
+import Education from "../sections/Education";
 
 const Home = () => {
   return (
@@ -19,6 +20,7 @@ const Home = () => {
         <Skills />
         <Experience />
         <Projects />
+        <Education />
         <Contact />
       </main>
 

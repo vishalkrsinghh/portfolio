@@ -12,10 +12,11 @@ import AboutStats from "../components/about/AboutStats";
 
 const About = () => {
   return (
-    <section
+
+     <section
       id="about"
-      className="relative overflow-hidden py-24 lg:py-32"
-    >
+      className="relative overflow-hidden scroll-mt-24 py-24 lg:py-32"
+    > 
       <Container>
         <SectionTitle
           subtitle="ABOUT ME"

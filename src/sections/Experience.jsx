@@ -13,7 +13,7 @@ const Experience = () => {
   return (
     <section
       id="experience"
-      className="relative overflow-hidden py-24 lg:py-32"
+      className="relative overflow-hidden scroll-mt-24 py-24 lg:py-32"
     >
       <Container>
         <SectionTitle

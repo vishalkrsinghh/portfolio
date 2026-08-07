@@ -136,7 +136,7 @@ to-purple-500/10
 "
         />
         <img
-          src="/profile.png"
+          // src="/profile.png"
           alt="Vishal Singh"
           // className="h-[360px] w-[300px] rounded-2xl object-cover"
           className="

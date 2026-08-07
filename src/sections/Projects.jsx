@@ -12,8 +12,10 @@ const Projects = () => {
   return (
     <section
       id="projects"
-      className="py-24"
+      className="scroll-mt-24 py-24"
     >
+
+ 
       <Container>
 
         <SectionTitle
